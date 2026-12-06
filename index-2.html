@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2530">
+<title>SECK – شحن شدات ببجي موبايل</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--panel:#fff;--line:#d9d3c4;--text:#1c2a30;--muted:#5d6e75;--accent:#c97a0a;--on:#fff;--sel:#fdf0d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2530;--panel:#17333f;--line:#2b4c5a;--text:#f3efe4;--muted:#9db3bb;--accent:#f2a93b;--on:#1a1204;--sel:#25424f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f2530;--panel:#17333f;--line:#2b4c5a;--text:#f3efe4;--muted:#9db3bb;--accent:#f2a93b;--on:#1a1204;--sel:#25424f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Readex Pro",Tahoma,Arial,sans-serif;line-height:1.7}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px;max-width:560px;margin:0 auto}
+.top svg{width:36px;height:36px;border-radius:10px}.top b{font-size:1.2rem;letter-spacing:.12em;direction:ltr}
+main{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+h1{font-size:1.45rem;line-height:1.35;margin:4px 0 6px}h2{font-size:1.05rem;margin:22px 0 10px}
+.muted{color:var(--muted)}
+.hero{background:linear-gradient(135deg,#17333f,#0f2530);color:#f3efe4;border-radius:16px;padding:20px;border:1px solid #2b4c5a}
+.hero p{margin:6px 0 14px;color:#cfe0e5}
+.btn,.go{display:block;width:100%;text-align:center;text-decoration:none;background:var(--accent);color:var(--on);font:inherit;font-weight:700;padding:13px;border-radius:12px;border:0;cursor:pointer}
+.hero .btn{background:#f2a93b;color:#1a1204;width:auto;display:inline-block;padding:11px 26px}
+.go[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font:inherit;color:inherit;cursor:pointer;position:relative}
+.game b{display:block;font-size:1.02rem;direction:ltr;letter-spacing:.04em}.game span{color:var(--muted);font-size:.88rem}
+.game i{position:absolute;top:8px;inset-inline-start:8px;font-style:normal;font-size:.72rem;background:var(--accent);color:var(--on);border-radius:99px;padding:1px 9px}
+.game:disabled{opacity:.55;cursor:default}.game:disabled i{background:var(--line);color:var(--muted)}
+.pack{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;color:inherit;font:inherit}
+.pack[aria-pressed="true"]{border-color:var(--accent);background:var(--sel)}
+.pack b{display:block;font-size:1.3rem}.pack span{color:var(--muted);font-size:.93rem}
+label{display:block;margin-bottom:6px;font-weight:600}
+input{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);font:inherit;direction:ltr;text-align:right}
+.hint{color:var(--muted);font-size:.9rem;margin:6px 0 4px}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.pay{border-style:dashed;border-color:var(--accent)}
+.sum{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px}.sum strong{font-size:1.2rem}
+.ord{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}.ord small{color:var(--muted);display:block}
+ol,ul{margin:0;padding-inline-start:20px}li{margin-bottom:4px}
+.clr{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;border-radius:10px;padding:6px 14px;cursor:pointer;margin-top:6px}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:.78rem;padding:9px 0 8px;cursor:pointer}
+nav button span{display:block;font-size:1.25rem;line-height:1.2}
+nav button[aria-current="page"]{color:var(--accent);font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{margin-top:26px;color:var(--muted);font-size:.82rem}
+#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;background:radial-gradient(circle at 50% 32%,#2a5a6a 0%,#0f2530 55%,#08141a 100%);color:#f3efe4;transition:opacity .5s,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .in{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+#splash svg{display:block;width:min(60vw,230px);height:auto;margin:0 auto;border-radius:18%;box-shadow:0 0 70px rgba(242,169,59,.35)}
+#splash .tag{font-size:1.15rem;margin:16px 0 20px;color:#cfe0e5}
+#splash .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+#splash .badges span{border:1px solid #3d6a7a;border-radius:99px;padding:5px 14px;font-size:.9rem;color:#e8e2d2}
+#splash .enter{background:#f2a93b;color:#1a1204;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:1.15rem;padding:15px 48px;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .in{animation:none}#splash{transition:none}}
+.file{display:block;border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;background:var(--panel);overflow-wrap:anywhere}
+.msg{color:#d9534f;min-height:1.5em;margin:8px 0}
+button.go{font-size:1rem}.go:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="lg" cx="50%" cy="32%" r="75%"><stop offset="0" stop-color="#2a5a6a"/><stop offset=".6" stop-color="#0f2530"/><stop offset="1" stop-color="#08141a"/></radialGradient></defs><symbol id="mark" viewBox="0 0 400 400"><rect width="400" height="400" rx="72" fill="url(#lg)"/><polygon points="200,30 291,82.5 291,187.5 200,240 109,187.5 109,82.5" fill="#0f2530" stroke="#f2a93b" stroke-width="10" stroke-linejoin="round"/><path d="M216 68 L162 140 L195 140 L184 202 L238 126 L205 126 Z" fill="#f2a93b" stroke="#f2a93b" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#f3efe4" stroke-width="12"><path d="M115 291 H63 V320 H115 V349 H63"/><path d="M189 291 H137 V349 H189 M137 320 H181"/><path d="M263 291 H211 V349 H263"/><path d="M285 291 V349 M337 291 L285 320 L337 349"/></g></symbol></svg>
+
+<div id="splash"><div class="in"><svg viewBox="0 0 400 400" role="img" aria-label="SECK"><use href="#mark"/></svg><p class="tag">شدات ببجي موبايل بأسرع شحن</p><div class="badges"><span>شحن بالـ ID فقط</span><span>تسليم خلال دقائق</span><span>دعم مباشر عبر واتساب</span></div><button class="enter" id="enter" type="button">ادخل المتجر</button></div></div>
+
+<div class="top"><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#mark"/></svg><b>SECK</b></div>
+
+<main>
+<section id="v-home">
+<div class="hero"><h1>اشحن شدات ببجي في دقائق</h1><p>اختر الباقة، أدخل رقم اللاعب، وأرسل إثبات الدفع. بدون كلمة مرور.</p><button class="btn" type="button" data-go="shop">ابدأ الشحن</button></div>
+<h2>الألعاب</h2>
+<div class="grid" id="games"></div>
+<h2>لماذا SECK؟</h2>
+<div class="box"><ul><li>شحن بالـ ID فقط، لا نطلب كلمة مرورك.</li><li>طلبك يصلنا مباشرة مع إثبات الدفع.</li><li>دعم مباشر قبل الشحن وبعده.</li></ul></div>
+</section>
+
+<section id="v-shop" hidden>
+<h1>شدات ببجي موبايل</h1>
+<p class="muted" style="margin:0 0 14px">الشحن بالـ ID فقط دون الحاجة لكلمة المرور.</p>
+<h2>1. اختر الباقة</h2><div class="grid" id="packs"></div>
+<h2>2. رقم اللاعب (Player ID)</h2>
+<input id="pid" inputmode="numeric" autocomplete="off" placeholder="5123456789" aria-label="رقم اللاعب">
+<p class="hint">تجده في اللعبة بجوار صورة حسابك. راجعه جيداً قبل الإرسال.</p>
+
+
+<div class="box sum"><span id="sl">لم تختر باقة بعد</span><strong id="st"></strong></div>
+<button class="go" id="go" type="button" aria-disabled="true">اشتري الآن</button>
+</section>
+
+<section id="v-pay" hidden>
+<button class="clr" type="button" data-go="shop">← رجوع</button>
+<h1>إتمام الدفع</h1>
+<form id="of" name="order" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="order">
+<p hidden><label>لا تملأ هذا الحقل <input name="bot-field"></label></p>
+<input type="hidden" name="pack" id="f-pack"><input type="hidden" name="price" id="f-price"><input type="hidden" name="player_id" id="f-id"><input type="hidden" name="method" id="f-method"><input type="hidden" name="ref" id="f-ref">
+<div class="box" id="osum"></div>
+<h2>اختر طريقة الدفع</h2><div class="grid" id="methods"></div>
+<div class="box pay" id="payinfo" hidden style="margin-top:10px"></div>
+<h2>الرقم الذي حوّلت منه</h2>
+<input name="sender" id="sender" inputmode="tel" placeholder="36000000" aria-label="الرقم الذي حوّلت منه">
+<h2>إرفاق إثبات الدفع</h2>
+<label class="file" for="proof" id="fl">اضغط لاختيار لقطة شاشة الدفع</label>
+<input type="file" name="proof" id="proof" accept="image/*" hidden>
+<p class="msg" id="msg" role="alert"></p>
+<button class="go" id="send" type="submit">إرسال الطلب</button>
+</form>
+</section>
+
+<section id="v-done" hidden>
+<div class="hero" style="text-align:center"><h1>تم استلام طلبك ✓</h1><p>رقم الطلب: <b id="dref"></b></p><p>نراجع الدفع ثم نشحن حسابك خلال دقائق. احتفظ برقم الطلب.</p><button class="btn" type="button" data-go="home">العودة للرئيسية</button></div>
+</section>
+
+<section id="v-orders" hidden>
+<h1>طلباتي</h1>
+<p class="muted" style="margin:0 0 14px">آخر طلباتك التي أرسلتها من هذا الجهاز. السجل محفوظ على هاتفك فقط.</p>
+<div id="olist"></div>
+<button class="clr" id="clr" type="button" hidden>مسح السجل</button>
+</section>
+
+<section id="v-help" hidden>
+<h1>المساعدة والدعم</h1>
+<a class="go" id="wa" target="_blank" rel="noopener" style="margin:14px 0 4px">تواصل معنا على واتساب</a>
+<h2>كيف أطلب؟</h2>
+<div class="box"><ol><li>اختر الباقة وأدخل رقم اللاعب.</li><li>اضغط «اشتري الآن» واختر طريقة الدفع وحوّل المبلغ.</li><li>أدخل الرقم الذي حوّلت منه وأرفق صورة الإثبات ثم أرسل.</li><li>يصلك الشحن إلى حسابك خلال دقائق.</li></ol></div>
+<h2>ثبّته كتطبيق على هاتفك</h2>
+<div class="box"><b>آيفون:</b> افتح الرابط في Safari، اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.<br><b>أندرويد:</b> افتح الرابط في Chrome، اضغط ⋮ ثم تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.</div>
+<footer>SECK – متجر مستقل غير تابع لشركة ببجي موبايل أو Tencent أو Krafton.</footer>
+</section>
+</main>
+
+<nav aria-label="التنقل">
+<button data-go="home" aria-current="page"><span>🏠</span>الرئيسية</button>
+<button data-go="shop"><span>⚡</span>الشحن</button>
+<button data-go="orders"><span>🧾</span>طلباتي</button>
+<button data-go="help"><span>💬</span>الدعم</button>
+</nav>
+
+<script>
+var WHATSAPP = "22236004121";
+var CURRENCY = "أوقية";
+var PACKS = [[60,50],[325,250],[660,430],[1800,1050],[3850,2100],[8100,4200]];
+var GAMES = [["PUBG MOBILE","شدات UC",true],["FREE FIRE","جواهر",false],["MOBILE LEGENDS","دايموند",false],["JAWAKER","رصيد",false]];
+var VIEWS = ["home","shop","pay","done","orders","help"], sel = null;
+function $(i){ return document.getElementById(i); }
+function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+
+function go(n){
+  VIEWS.forEach(function(x){ $("v-" + x).hidden = x !== n; });
+  var bs = document.querySelectorAll("nav button");
+  for (var i = 0; i < bs.length; i++) {
+    if (bs[i].getAttribute("data-go") === n) bs[i].setAttribute("aria-current", "page"); else bs[i].removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-go]"); if (t) go(t.getAttribute("data-go"));
+});
+
+GAMES.forEach(function(g){
+  var b = document.createElement("button"); b.type = "button"; b.className = "game";
+  b.innerHTML = "<i>" + (g[2] ? "متاح" : "قريباً") + "</i><b>" + g[0] + "</b><span>" + g[1] + "</span>";
+  if (g[2]) b.setAttribute("data-go", "shop"); else b.disabled = true;
+  $("games").appendChild(b);
+});
+
+var box = $("packs");
+PACKS.forEach(function(p, i){
+  var b = document.createElement("button"); b.type = "button"; b.className = "pack"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = "<b>" + p[0].toLocaleString("en") + " UC</b><span>" + p[1] + " " + CURRENCY + "</span>";
+  b.onclick = function(){ sel = i; update(); };
+  box.appendChild(b);
+});
+
+function pid(){ return $("pid").value.replace(/\D/g, ""); }
+function update(){
+  var bs = box.children, id = pid();
+  for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", i === sel ? "true" : "false");
+  var g = $("go"), ok = sel !== null && id.length >= 6;
+  if (sel !== null) {
+    $("sl").textContent = PACKS[sel][0].toLocaleString("en") + " UC";
+    $("st").textContent = PACKS[sel][1] + " " + CURRENCY;
+  }
+  g.setAttribute("aria-disabled", ok ? "false" : "true");
+  if (ok) {
+    var msg = "طلب شحن شدات\nالباقة: " + PACKS[sel][0] + " UC\nالسعر: " + PACKS[sel][1] + " " + CURRENCY + "\nرقم اللاعب: " + id + "\nسأرفق إثبات الدفع الآن.";
+    g.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  } else g.removeAttribute("href");
+}
+$("pid").oninput = function(){ ls("seck_pid", pid()); update(); };
+var saved = ls("seck_pid"); if (saved) $("pid").value = saved;
+
+function orders(){ try { return JSON.parse(ls("seck_orders") || "[]"); } catch (e) { return []; } }
+function renderOrders(){
+  var l = orders(), h = "";
+  l.forEach(function(o){
+    var d = new Date(o.t).toLocaleString("en-GB", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+    h += '<div class="box ord"><div><b>' + Number(o.uc).toLocaleString("en") + ' UC</b><small>ID: ' + String(o.id).replace(/\D/g, "") + '</small></div><div style="text-align:end"><b>' + Number(o.p) + ' ' + CURRENCY + '</b><small>' + d + '</small></div></div>';
+  });
+  $("olist").innerHTML = h || '<div class="box muted">لا توجد طلبات بعد. اختر باقة من صفحة الشحن.</div>';
+  $("clr").hidden = !l.length;
+}
+$("go").onclick = function(e){
+  if (this.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+  openPay(); return;
+  
+};
+$("clr").onclick = function(){ ls("seck_orders", "[]"); renderOrders(); };
+$("wa").href = "https://wa.me/" + WHATSAPP;
+
+function enter(){
+  var s = $("splash"); s.classList.add("out"); ls("seck_seen", "1");
+  setTimeout(function(){ s.style.display = "none"; }, 600);
+}
+$("enter").onclick = enter;
+if (ls("seck_seen")) { $("splash").style.display = "none"; }
+var ORDER_URL = 'https://seck-relay.seckmourad3.workers.dev'; // رابط الـ Worker
+var METHODS = ['Bankily','Masrivi','Sedad'], method = null, order = null;
+function openPay(){
+  order = {uc: PACKS[sel][0], p: PACKS[sel][1], id: pid(), ref: 'S' + Date.now().toString(36).toUpperCase()};
+  method = null; $('sender').value = ''; $('proof').value = ''; $('fl').textContent = 'اضغط لاختيار لقطة شاشة الدفع'; $('msg').textContent = ''; $('send').disabled = false;
+  $('osum').innerHTML = '<div class=ord style=margin:0><div><b>' + order.uc.toLocaleString('en') + ' UC</b><small>ID: ' + order.id + '</small></div><b>' + order.p + ' ' + CURRENCY + '</b></div>';
+  $('payinfo').hidden = true; renderMethods(); go('pay');
+}
+function renderMethods(){
+  var b = $('methods'); b.innerHTML = '';
+  METHODS.forEach(function(n){
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'pack'; x.setAttribute('aria-pressed', 'false');
+    x.innerHTML = '<b style=font-size:1.05rem>' + n + '</b>';
+    x.onclick = function(){
+      method = n; var all = b.children;
+      for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === x ? 'true' : 'false');
+      var pi = $('payinfo'); pi.hidden = false;
+      pi.innerHTML = 'حوّل <b>' + order.p + ' ' + CURRENCY + '</b> إلى الرقم <bdi dir=ltr><b>+222 36 00 41 21</b></bdi> عبر <b>' + n + '</b>، ثم أدخل رقمك أدناه وأرفق الإثبات.';
+    };
+    b.appendChild(x);
+  });
+}
+$('proof').onchange = function(){ var f = this.files[0]; $('fl').textContent = f ? '✓ ' + f.name : 'اضغط لاختيار لقطة شاشة الدفع'; };
+function shrink(f){
+  return new Promise(function(res){
+    if (!f.type || f.type.indexOf('image/') !== 0 || f.size < 600000) { res(f); return; }
+    var im = new Image(), u = URL.createObjectURL(f);
+    im.onload = function(){
+      var s = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); c.toBlob(function(bl){ res(bl || f); }, 'image/jpeg', 0.82);
+    };
+    im.onerror = function(){ res(f); }; im.src = u;
+  });
+}
+function finish(){
+  var l = orders(); l.unshift({t: Date.now(), uc: order.uc, p: order.p, id: order.id});
+  ls('seck_orders', JSON.stringify(l.slice(0, 20))); renderOrders();
+  $('dref').textContent = order.ref; go('done');
+}
+$('of').onsubmit = function(e){
+  e.preventDefault();
+  var f = $('proof').files[0], m = $('msg'), b = $('send');
+  if (!method) { m.textContent = 'اختر طريقة الدفع.'; return; }
+  if ($('sender').value.replace(/\D/g, '').length < 6) { m.textContent = 'أدخل الرقم الذي حوّلت منه.'; return; }
+  if (!f) { m.textContent = 'أرفق صورة إثبات الدفع.'; return; }
+  m.textContent = 'جارٍ الإرسال...'; b.disabled = true;
+  $('f-pack').value = order.uc + ' UC'; $('f-price').value = order.p + ' ' + CURRENCY; $('f-id').value = order.id; $('f-method').value = method; $('f-ref').value = order.ref;
+  shrink(f).then(function(bl){
+    var fd = new FormData($('of')), ext = (bl.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+    fd.set('proof', bl, 'proof-' + order.ref + '.' + ext);
+    if (!ORDER_URL) throw 0;
+    return fetch(ORDER_URL, {method: 'POST', body: fd});
+  }).then(function(r){ if (!r.ok) throw 0; finish(); }).catch(function(){
+    b.disabled = false;
+    var wa = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('طلب شحن ' + order.uc + ' UC - ID: ' + order.id + ' - رقم الطلب: ' + order.ref);
+    m.innerHTML = 'تعذّر الإرسال، حاول مجدداً أو <a href=' + wa + ' target=_blank rel=noopener>أرسل الطلب عبر واتساب</a>.';
+  });
+};
+renderOrders(); update();
+</script>
+</body>
+</html>
